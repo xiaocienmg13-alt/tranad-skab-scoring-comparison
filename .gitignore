@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+fixed_scores_results*/
+*.pt
+*.npz
+.DS_Store
+Thumbs.db

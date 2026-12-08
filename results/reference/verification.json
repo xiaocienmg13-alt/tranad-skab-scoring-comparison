@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "other/6, seed 1: exact weights and all-row MSE match existing baseline trainer with batch_size=128",
+    "other/10, seed 1: exact weights and all-row MSE match existing baseline trainer with batch_size=128",
+    "Six models, 20 optimizer updates each; 18 scoring evaluations",
+    "All validation q99 thresholds and test decisions reproduced",
+    "Gaussian score prefixes unaffected by future errors",
+    "Source hashes and scoring-time frozen model hashes checked in runner"
+  ],
+  "baseline_batch_size": 128
+}

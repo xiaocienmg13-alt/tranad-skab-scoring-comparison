@@ -1,0 +1,19 @@
+﻿case,seed,method,event,start,end,detected,first_detection_delay_seconds,alarm_active_at_preceding_sample,first_new_alarm_delay_s,left_censored_at_test_start
+other_6,1,mse,1,2020-02-08 16:37:09,2020-02-08 16:44:09,True,0.0,False,0.0,False
+other_6,1,gauss_s,1,2020-02-08 16:37:09,2020-02-08 16:44:09,True,0.0,False,0.0,False
+other_6,1,gauss_d,1,2020-02-08 16:37:09,2020-02-08 16:44:09,True,1.0,False,1.0,False
+other_6,2,mse,1,2020-02-08 16:37:09,2020-02-08 16:44:09,True,0.0,False,0.0,False
+other_6,2,gauss_s,1,2020-02-08 16:37:09,2020-02-08 16:44:09,True,0.0,False,0.0,False
+other_6,2,gauss_d,1,2020-02-08 16:37:09,2020-02-08 16:44:09,True,1.0,False,1.0,False
+other_6,3,mse,1,2020-02-08 16:37:09,2020-02-08 16:44:09,True,0.0,False,0.0,False
+other_6,3,gauss_s,1,2020-02-08 16:37:09,2020-02-08 16:44:09,True,0.0,False,0.0,False
+other_6,3,gauss_d,1,2020-02-08 16:37:09,2020-02-08 16:44:09,True,1.0,False,1.0,False
+other_10,1,mse,1,2020-02-08 17:57:44,2020-02-08 18:08:02,True,2.0,False,2.0,False
+other_10,1,gauss_s,1,2020-02-08 17:57:44,2020-02-08 18:08:02,True,2.0,False,2.0,False
+other_10,1,gauss_d,1,2020-02-08 17:57:44,2020-02-08 18:08:02,True,2.0,False,2.0,False
+other_10,2,mse,1,2020-02-08 17:57:44,2020-02-08 18:08:02,True,20.0,False,20.0,False
+other_10,2,gauss_s,1,2020-02-08 17:57:44,2020-02-08 18:08:02,True,5.0,False,5.0,False
+other_10,2,gauss_d,1,2020-02-08 17:57:44,2020-02-08 18:08:02,True,20.0,False,20.0,False
+other_10,3,mse,1,2020-02-08 17:57:44,2020-02-08 18:08:02,True,2.0,False,2.0,False
+other_10,3,gauss_s,1,2020-02-08 17:57:44,2020-02-08 18:08:02,True,0.0,False,0.0,False
+other_10,3,gauss_d,1,2020-02-08 17:57:44,2020-02-08 18:08:02,True,20.0,False,20.0,False

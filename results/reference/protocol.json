@@ -1,0 +1,131 @@
+{
+  "settings": {
+    "features": [
+      "Accelerometer1RMS",
+      "Accelerometer2RMS",
+      "Current",
+      "Pressure",
+      "Temperature",
+      "Thermocouple",
+      "Voltage",
+      "Volume Flow RateRMS"
+    ],
+    "train_rows": 400,
+    "validation_rows": 100,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "window": 10,
+    "epochs": 5,
+    "batch_size": 128,
+    "lr": 0.001,
+    "optimizer": "AdamW",
+    "weight_decay": 1e-05,
+    "scheduler": {
+      "step_size": 5,
+      "gamma": 0.9
+    },
+    "dtype": "float64",
+    "device": "cpu",
+    "cpu_threads": 2,
+    "quantile": 0.99,
+    "gauss_window_rows": 100,
+    "gauss_std_ddof": 1,
+    "gauss_std_floor": 1e-06,
+    "methods": [
+      "mse",
+      "gauss_s",
+      "gauss_d"
+    ]
+  },
+  "fixed_source_hashes": {
+    "vendor/tranad_core.py": "6a554cffda187df3c0ca503af068cf44af66ccd96266ab3cab187aacfc7e9282",
+    "compare_skab_scores.py": "dde81e6a5ca57516137d7ca0b4770736ad98b8dd8f57c26fd0e7bd1ed8315d28",
+    "data/6.csv": "eb8f05622a62c855040ea358b87be35fb1a4a3720ba0610569bab384db4b6e04",
+    "data/10.csv": "72683644f6f17689f619076a66a9ec02cbc0502bd669924c4c33951d1bdad9b0"
+  },
+  "upstream_model_commit": "7ffb98d0c18189cc3d9ab732b4cb0278200a0af0",
+  "skab_commit": "b2c0d46c2971dcbfe71e26087b6d231998bb91c2",
+  "training_loss": "alpha*MSE(phase1,target)+(1-alpha)*MSE(phase2,target); alpha=1/(epoch+1)",
+  "model_core": "byte-identical to existing SKAB adapter core; batch_size=128 matches the author model class",
+  "scaler": "per-file training-only MinMax, no clipping; zero training span replaced with 1",
+  "window_alignment": "includes scored row; first-row left padding independently within train/validation/test",
+  "mse": "mean over 8 channel-wise phase-2 squared reconstruction errors",
+  "gauss_s": "fit per-channel error mean/std on 400 TRAINING rows; -norm.logsf(z); sum over 8 channels",
+  "gauss_d": "per-channel rolling 100 rows, current included, ddof=1; -norm.logsf(z); sum over 8 channels",
+  "gauss_d_history": "causal training -> validation -> test history within each file; reset between files",
+  "thresholds": "each method uses its OWN scores on rows 400:500, fixed quantile .99, prediction score > threshold",
+  "evaluation": "test rows >=500 only; label-based retrospective evaluation, no point adjustment",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "changes_and_limits": [
+    "Compared to the last coverage experiment: return to per-file 400/100/rest splits; no cross-file normal-source model.",
+    "Compared to previous per-file pilot: restore author class batch_size=128 (previously 32); other stated model/training settings retained.",
+    "The author public code has dataset-dependent learning rates but no SKAB-specific preset; lr=.001 is our declared fixed SKAB setting.",
+    "The current-row window alignment and split-independent padding are retained from our adapter, not an assertion of identical author preprocessing.",
+    "Only MSE/Gauss-S/Gauss-D q99 are evaluated. No contrastive loss, CNN, tail-p, q99.5, validation-max, MAML or POT.",
+    "Author public model with SKAB data/threshold adapter, not a full original-paper reproduction.",
+    "Three seeds rerun the same two events; they are not six independent fault events.",
+    "Equal validation quantile does not guarantee equal false-positive rates on test data.",
+    "First hit delay can appear short when an alarm was already active. Inspect the prior-alarm flag and first NEW alarm delay.",
+    "FP segments count consecutive false-positive rows, not operational notifications.",
+    "Inputs/scoring history use no future values; no test-label-based setting selection.",
+    "Plots use symlog only for display. Saved scores, thresholds and evaluation are untransformed.",
+    "Single-file results do not establish performance on all SKAB or all small persistent drift faults."
+  ],
+  "models": [
+    {
+      "case": "other_6",
+      "seed": 1,
+      "initial_state_sha256": "7b780115be2010d743cd091b3ef7b1d8dc826d55ad96c137321da6e308dc75dd",
+      "trained_state_sha256": "03ba74d9404a9b2897df58240ecb7b32aad08277747e1881449bd422db8ff250",
+      "optimizer_updates": 20,
+      "training_and_inference_seconds": 2.12589402399999
+    },
+    {
+      "case": "other_6",
+      "seed": 2,
+      "initial_state_sha256": "cd0161872dcc26baf17cf9b0a1241a8b7ecb9d7dfb9be4630bfe13c667c5cdaf",
+      "trained_state_sha256": "f4cf4bcdc9b53d00d06b0fe807e2a3468fa15d802883d37c78c87fef07f79d8c",
+      "optimizer_updates": 20,
+      "training_and_inference_seconds": 0.5883217209998293
+    },
+    {
+      "case": "other_6",
+      "seed": 3,
+      "initial_state_sha256": "421674852310d7316c36cff3cfb40e54877eaf530dda38841a5d42f18d1fd929",
+      "trained_state_sha256": "224884075bdf416b5ae88113946487ec36657113b5761cf05155514b23042adc",
+      "optimizer_updates": 20,
+      "training_and_inference_seconds": 0.5251709660001325
+    },
+    {
+      "case": "other_10",
+      "seed": 1,
+      "initial_state_sha256": "7b780115be2010d743cd091b3ef7b1d8dc826d55ad96c137321da6e308dc75dd",
+      "trained_state_sha256": "15deb58684884fa4d2909cb0e9ffe709e156e460ebabb8fdc71fe4f92785bd96",
+      "optimizer_updates": 20,
+      "training_and_inference_seconds": 0.717130349999934
+    },
+    {
+      "case": "other_10",
+      "seed": 2,
+      "initial_state_sha256": "cd0161872dcc26baf17cf9b0a1241a8b7ecb9d7dfb9be4630bfe13c667c5cdaf",
+      "trained_state_sha256": "c88378303d44901ba4f140573f341e72c3e89a36584d6d851d93e5573ee5283e",
+      "optimizer_updates": 20,
+      "training_and_inference_seconds": 0.48480946700010463
+    },
+    {
+      "case": "other_10",
+      "seed": 3,
+      "initial_state_sha256": "421674852310d7316c36cff3cfb40e54877eaf530dda38841a5d42f18d1fd929",
+      "trained_state_sha256": "6508d59c98b9d5224b27dc95660f7118a24440f16511ecc38c5ab42f97f9b772",
+      "optimizer_updates": 20,
+      "training_and_inference_seconds": 0.5955241950000527
+    }
+  ]
+}
